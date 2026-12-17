@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SanguoRandomizer</AssemblyName>
+    <RootNamespace>SanguoRandomizer</RootNamespace>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The patch is copied into SoulsFormatsNEXT by build.bat; it is not part of this project. -->
+    <Compile Remove="patches\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Reads/writes Elden Ring .msgbnd.dcx (BND4 + DCX/Oodle) and .fmg text files.
+         Clone https://github.com/soulsmods/SoulsFormatsNEXT next to this folder (see README). -->
+    <ProjectReference Include="..\SoulsFormatsNEXT\SoulsFormats\SoulsFormats.csproj" />
+  </ItemGroup>
+
+</Project>
